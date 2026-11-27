@@ -129,3 +129,5 @@ MAILERS = {
 
 AUTH_USER_MODEL = 'blog.CustomUser'
 STATICFILES_DIRS = [BASE_DIR / 'static']
+
+LOGIN_URL = 'login'

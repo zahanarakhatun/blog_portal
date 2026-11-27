@@ -1,0 +1,23 @@
+{% extends 'master/base.html' %}
+
+{% block title %}{{ page_title }} - BlogPortal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h3 class="mb-4">{{ page_title }}</h3>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {{ form.as_p }}
+          <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="btn btn-primary">{{ button_text }}</button>
+            <a href="{% url 'post_list' %}" class="btn btn-outline-secondary">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
