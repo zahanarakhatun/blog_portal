@@ -53,12 +53,12 @@ def logout_view(request):
 
 def post_list(request):
     posts = Post.objects.select_related('author').all()
-    return render(request, 'post_list.html', {'posts': posts})
+    return render(request, 'blog/post_list.html', {'posts': posts})
 
 
 def post_detail(request, pk):
     post = get_object_or_404(Post.objects.select_related('author'), pk=pk)
-    return render(request, 'post_detail.html', {'post': post})
+    return render(request, 'blog/post_detail.html', {'post': post})
 
 
 @login_required
@@ -70,11 +70,11 @@ def post_create(request):
             post.author = request.user
             post.save()
             messages.success(request, 'Post published successfully!')
-            return redirect('post_detail', pk=post.pk)
+            return redirect('blog/post_detail', pk=post.pk)
     else:
         form = PostForm()
 
-    return render(request, 'blog/post_form.html', {
+    return render(request, 'post_form.html', {
         'form': form,
         'page_title': 'Create New Post',
         'button_text': 'Publish Post',
@@ -92,7 +92,7 @@ def post_update(request, pk):
         if form.is_valid():
             form.save()
             messages.success(request, 'Post updated successfully!')
-            return redirect('post_detail', pk=post.pk)
+            return redirect('blog/post_detail', pk=post.pk)
     else:
         form = PostForm(instance=post)
 
