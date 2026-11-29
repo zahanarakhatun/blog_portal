@@ -23,7 +23,7 @@ def register_view(request):
     else:
         form = CustomUserCreationForm()
 
-    return render(request, 'register.html', {'form': form})
+    return render(request, 'blog/register.html', {'form': form})
 
 
 def login_view(request):
@@ -41,7 +41,7 @@ def login_view(request):
     else:
         form = AuthenticationForm(request)
 
-    return render(request, 'login.html', {'form': form})
+    return render(request, 'blog/login.html', {'form': form})
 
 
 @require_POST
@@ -70,11 +70,11 @@ def post_create(request):
             post.author = request.user
             post.save()
             messages.success(request, 'Post published successfully!')
-            return redirect('blog/post_detail', pk=post.pk)
+            return redirect('post_detail', pk=post.pk)
     else:
         form = PostForm()
 
-    return render(request, 'post_form.html', {
+    return render(request, 'blog/post_form.html', {
         'form': form,
         'page_title': 'Create New Post',
         'button_text': 'Publish Post',
@@ -92,11 +92,11 @@ def post_update(request, pk):
         if form.is_valid():
             form.save()
             messages.success(request, 'Post updated successfully!')
-            return redirect('blog/post_detail', pk=post.pk)
+            return redirect('post_detail', pk=post.pk)
     else:
         form = PostForm(instance=post)
 
-    return render(request, 'post_form.html', {
+    return render(request, 'blog/post_form.html', {
         'form': form,
         'page_title': 'Edit Post',
         'button_text': 'Save Changes',
